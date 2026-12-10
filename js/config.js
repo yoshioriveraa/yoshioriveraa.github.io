@@ -18,7 +18,7 @@ const WHATSAPP_NUMBER = "51900604267";
 const OFFICIAL_CLASSES_START_LABEL = "2 de noviembre de 2026";
 
 // Fecha límite de la suscripción (pago único, acceso hasta esta fecha)
-const SUBSCRIPTION_ACCESS_UNTIL_LABEL = "20 de marzo de 2027";
+const SUBSCRIPTION_ACCESS_UNTIL_LABEL = "7 de mayo de 2027";
 
 // Costo del certificado de finalización, por cada curso completado (no está incluido en la suscripción)
 const CERTIFICATE_PRICE = 10;
@@ -57,6 +57,7 @@ const ROUTE_COLORS = {
   Excel: "#2ed3c0",
   "Power BI": "#f2b134",
   "Looker Studio": "#c9b037",
+  "Inteligencia Artificial": "#ff6bb5",
 };
 
 /** Ícono grande de cada ruta */
@@ -67,11 +68,12 @@ const ROUTE_ICONS = {
   Excel: "📊",
   "Power BI": "📈",
   "Looker Studio": "📑",
+  "Inteligencia Artificial": "🤖",
 };
 
 /**
- * Temario de cada curso: solo el tema de cada clase, en orden.
- * Cada grupo de OFFICIAL_COURSES apunta a uno de estos temarios con `syllabus`.
+- Temario de cada curso: solo el tema de cada clase, en orden.
+- Cada grupo de OFFICIAL_COURSES apunta a uno de estos temarios con `syllabus`.
  */
 const SYLLABI = {
   py1: [
@@ -99,6 +101,11 @@ const SYLLABI = {
     "HTML esencial y herramientas del navegador", "Peticiones con requests", "BeautifulSoup 1",
     "BeautifulSoup 2", "Varias páginas y datos limpios", "Proyecto de cierre",
   ],
+  scrap2: [
+    "Paginación dinámica y parámetros URL", "Sesiones, headers y manejo de bloqueos",
+    "Limpieza y normalización de datos extraídos", "Exportación estructurada a CSV, JSON y SQL",
+    "Automatización de tareas de extracción", "Proyecto integrador de scraping",
+  ],
   pydatos: [
     "Entorno de datos", "NumPy 1", "NumPy 2", "Pandas 1", "Pandas 2", "Pandas 3", "Pandas 4",
     "Matplotlib", "Seaborn", "Proyecto de cierre",
@@ -106,6 +113,16 @@ const SYLLABI = {
   ml: [
     "Qué es Machine Learning", "Preparación de datos", "Regresión", "Clasificación",
     "Mejorar el modelo", "Proyecto de cierre",
+  ],
+  ia1: [
+    "Fundamentos de IA generativa y LLMs", "Configuración de APIs con Python",
+    "Prompts estructurados y salidas JSON", "Manejo de contexto, tokens y costos",
+    "Procesamiento de textos y documentos", "Mini proyecto práctico con API",
+  ],
+  ia2: [
+    "Ingeniería de prompts avanzada", "Embeddings y búsqueda semántica",
+    "Arquitectura RAG sobre tus propios datos", "Uso de herramientas y function calling",
+    "Construcción de agentes prácticos", "Proyecto final de asistente IA",
   ],
   sql1: [
     "Bienvenida e instalación", "Tablas y SELECT", "Filtros con WHERE", "Filtros avanzados",
@@ -161,6 +178,12 @@ const SYLLABI = {
     "Distribución normal", "Muestreo e intervalos de confianza", "Correlación y regresión simple",
     "Cómo no dejarte engañar por los datos",
   ],
+  est2: [
+    "Repaso de distribuciones y muestreo", "Estimación puntual y por intervalos",
+    "Pruebas de hipótesis 1", "Pruebas de hipótesis 2", "Pruebas A/B aplicadas a negocio",
+    "Análisis de varianza (ANOVA)", "Chi-cuadrado y tablas de contingencia",
+    "Regresión lineal múltiple 1", "Regresión lineal múltiple 2", "Proyecto de inferencia con datos reales",
+  ],
   mat2: [
     "Repaso y funciones", "Sucesiones y series", "Vectores", "Matrices 1", "Matrices 2", "Cálculo 1",
     "Cálculo 2", "Optimización", "Matemática del Machine Learning", "Práctica integradora",
@@ -168,26 +191,29 @@ const SYLLABI = {
 };
 
 /**
- * @typedef {Object} OfficialCourse
- * @property {string} group        - Grupo (G01…)
- * @property {string} route        - Ruta / herramienta (clave de ROUTE_COLORS)
- * @property {string} name
- * @property {string} days
- * @property {string} time         - Hora de Lima (UTC-5)
- * @property {number} classes      - Número de clases
- * @property {string} dur          - Duración de cada clase
- * @property {string} start        - Inicio, dd/mm/aaaa
- * @property {string} end          - Fin, dd/mm/aaaa
- * @property {string} requirement
- * @property {string} learn        - Qué aprenderás
- * @property {string} syllabus     - Clave de SYLLABI
+- @typedef {Object} OfficialCourse
+- @property {string} group        - Grupo (G01…)
+- @property {string} route        - Ruta / herramienta (clave de ROUTE_COLORS)
+- @property {string} name
+- @property {string} days
+- @property {string} time         - Hora de Lima (UTC-5)
+- @property {number} classes      - Número de clases
+- @property {string} dur          - Duración de cada clase
+- @property {string} start        - Inicio, dd/mm/aaaa
+- @property {string} end          - Fin, dd/mm/aaaa
+- @property {string} requirement
+- @property {string} learn        - Qué aprenderás
+- @property {string} syllabus     - Clave de SYLLABI
  */
+
 
 const LEARN = {
   mat1: "Álgebra, funciones y porcentajes aplicados a datos y negocios.",
   py1: "Variables, condicionales y bucles. Resuelves ejercicios reales desde la primera clase.",
   sql1: "SELECT, filtros, orden y funciones. Instalas PostgreSQL y consultas datos reales.",
+  sql1i: "Todo SQL Básico 1 en versión intensiva de fin de semana: 6 clases de 1 h 30 min.",
   est: "Promedios, dispersión, probabilidad básica y cómo leer datos sin que te engañen.",
+  est2: "Pruebas de hipótesis, pruebas A/B, regresión múltiple e inferencia estadística aplicada.",
   xl1: "Lo esencial de Excel en 8 clases: fórmulas, funciones, tablas, gráficos y un reporte final.",
   py2: "Funciones, estructuras de datos, archivos y errores. Cierras con un mini proyecto.",
   sql2: "JOINs, GROUP BY, HAVING y diseño básico de tablas con datos de un negocio.",
@@ -199,65 +225,80 @@ const LEARN = {
   sqlint: "Consultas avanzadas para análisis: CTE, ranking, acumulados e índices.",
   pbi2: "Modelo estrella, relaciones, medidas DAX, inteligencia de tiempo y buenas prácticas.",
   scrap: "HTML esencial, requests y BeautifulSoup para extraer datos de páginas web y guardarlos en un archivo.",
+  scrap2: "Paginación, limpieza de datos extraídos y automatización de scraping a escala.",
   pydatos: "Arreglos con NumPy, tablas con Pandas y gráficas con Matplotlib y Seaborn en un proyecto real.",
   ml: "Preparas datos, entrenas, evalúas y guardas un modelo de Machine Learning que ya predice.",
+  ia1: "Fundamentos de modelos de lenguaje y consumo de APIs de IA desde Python.",
+  ia2: "Ingeniería de prompts, sistemas RAG sobre tus documentos y creación de agentes prácticos.",
   looker: "Un reporte online gratuito conectado a Google Sheets, listo para compartir.",
 };
 
 const MAT = "Matemática y Estadística";
+const IA = "Inteligencia Artificial";
 
-/** @type {OfficialCourse[]} Todos los grupos de noviembre a marzo (cada fila es un grupo) */
+/** @type {OfficialCourse[]} Todos los grupos de noviembre a mayo (cada fila es un grupo) */
 const OFFICIAL_COURSES = [
+  // Noviembre 2026
   { group: "G01", route: MAT, name: "Matemática aplicada 1", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "02/11/2026", end: "23/11/2026", requirement: "Ninguno", syllabus: "mat1", learn: LEARN.mat1 },
   { group: "G02", route: "Python", name: "Python Básico 1 · Tu primer programa desde cero", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "02/11/2026", end: "23/11/2026", requirement: "Ninguno", syllabus: "py1", learn: LEARN.py1 },
   { group: "G03", route: "SQL", name: "SQL Básico 1 · Consultas con PostgreSQL", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "02/11/2026", end: "23/11/2026", requirement: "Ninguno", syllabus: "sql1", learn: LEARN.sql1 },
   { group: "G04", route: MAT, name: "Introducción a la Estadística", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "03/11/2026", end: "03/12/2026", requirement: "Ninguno", syllabus: "est", learn: LEARN.est },
   { group: "G05", route: "Excel", name: "Excel Básico · Tablas, fórmulas y gráficos", days: "Mié y vie", time: "9:00 – 10:00 am", classes: 8, dur: "1 h", start: "04/11/2026", end: "27/11/2026", requirement: "Ninguno", syllabus: "xl1", learn: LEARN.xl1 },
-  
-  { group: "G06", route: "Python", name: "Python Básico 1 · Tu primer programa desde cero", days: "Mié y vie", time: "9:30 – 10:30 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "01/2027", requirement: "Ninguno", syllabus: "py1", learn: LEARN.py1 },
-  { group: "G07", route: "SQL", name: "SQL Básico 1 · Consultas con PostgreSQL", days: "Mié y vie", time: "8:00 – 9:00 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "01/2027", requirement: "Ninguno", syllabus: "sql1", learn: LEARN.sql1 },
-  { group: "G08", route: MAT, name: "Matemática aplicada 1", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "01/2027", requirement: "Ninguno", syllabus: "mat1", learn: LEARN.mat1 },
-  
-  { group: "G09", route: "Python", name: "Python Básico 2 · Funciones, listas y diccionarios", days: "Lun y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h 30 min", start: "17/12/2026", end: "01/2027", requirement: "Python Básico 1", syllabus: "py2", learn: LEARN.py2 },
-  { group: "G10", route: "SQL", name: "SQL Básico 2 · JOINs y agrupaciones", days: "Lun y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h 30 min", start: "17/12/2026", end: "01/2027", requirement: "SQL Básico 1", syllabus: "sql2", learn: LEARN.sql2 },
-  
-  { group: "G11", route: "Excel", name: "Excel Intermedio · Tablas dinámicas y análisis", days: "Mié y vie", time: "9:00 – 10:00 am", classes: 8, dur: "1 h", start: "01/2026", end: "02/2027", requirement: "Excel Básico", syllabus: "xl2", learn: LEARN.xl2 },
-  { group: "G12", route: "Python", name: "Python Básico 1 Intensivo · 6 clases", days: "Sáb y dom", time: "9:00 – 10:30 am", classes: 6, dur: "1 h 30 min", start: "01/2026", end: "02/2026", requirement: "Ninguno", syllabus: "py1i", learn: LEARN.py1i },
-  { group: "G13", route: "SQL", name: "SQL Básico 1 Intensivo · 6 clases", days: "Sáb y dom", time: "11:00 am – 12:30 pm", classes: 6, dur: "1 h 30 min", start: "05/12/2026", end: "20/12/2026", requirement: "Ninguno", syllabus: "sql1i", learn: LEARN.py1i },
-  { group: "G14", route: "Power BI", name: "Power BI Básico · Tu primer dashboard", days: "Sáb y dom", time: "7:00 – 8:30 pm", classes: 10, dur: "1 h 30 min", start: "19/12/2026", end: "01/2027", requirement: "Ninguno", syllabus: "pbi1", learn: LEARN.pbi1 },
-  { group: "G15", route: MAT, name: "Matemática aplicada 2", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "04/01/2027", end: "25/01/2027", requirement: "Matemática aplicada 1", syllabus: "mat2", learn: LEARN.mat2 },
-  { group: "G16", route: "Python", name: "Python Básico 2 · Funciones, listas y diccionarios", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "04/01/2027", end: "25/01/2027", requirement: "Python Básico 1", syllabus: "py2", learn: LEARN.py2 },
-  { group: "G17", route: "Power BI", name: "Power BI Básico · Tu primer dashboard", days: "Lunes", time: "7:00 – 8:30 pm", classes: 10, dur: "1 h 30 min", start: "04/01/2027", end: "15/03/2027", requirement: "Ninguno", syllabus: "pbi1", learn: LEARN.pbi1 },
-  { group: "G18", route: MAT, name: "Introducción a la Estadística", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "05/01/2027", end: "04/02/2027", requirement: "Ninguno", syllabus: "est", learn: LEARN.est },
-  { group: "G19", route: "SQL", name: "SQL Básico 2 · JOINs y agrupaciones", days: "Mar y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "05/01/2027", end: "04/02/2027", requirement: "SQL Básico 1", syllabus: "sql2", learn: LEARN.sql2 },
-  { group: "G20", route: "Excel", name: "Excel Básico · Tablas, fórmulas y gráficos", days: "Mié y vie", time: "9:00 – 10:00 am", classes: 8, dur: "1 h", start: "13/01/2027", end: "05/02/2027", requirement: "Ninguno", syllabus: "xl1", learn: LEARN.xl1 },
-  { group: "G21", route: "Python", name: "Python Intermedio · Programación orientada a objetos y buenas prácticas", days: "Mié y vie", time: "5:30 – 7:00 pm", classes: 10, dur: "1 h 30 min", start: "13/01/2027", end: "12/02/2027", requirement: "Python Básico 2", syllabus: "pyint", learn: LEARN.pyint },
-  { group: "G22", route: "SQL", name: "SQL Intermedio 1 · Subconsultas, CTE y funciones ventana", days: "Mié y vie", time: "7:15 – 8:45 pm", classes: 10, dur: "1 h 30 min", start: "13/01/2027", end: "12/02/2027", requirement: "SQL Básico 2", syllabus: "sqlint", learn: LEARN.sqlint },
-  { group: "G23", route: "Power BI", name: "Power BI Intermedio · Modelo de datos y DAX", days: "Sáb y dom", time: "7:00 – 8:30 pm", classes: 10, dur: "1 h 30 min", start: "16/01/2027", end: "14/02/2027", requirement: "Power BI Básico", syllabus: "pbi2", learn: LEARN.pbi2 },
-  { group: "G24", route: "Python", name: "Python Intermedio · Programación orientada a objetos y buenas prácticas", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "26/01/2027", end: "16/02/2027", requirement: "Python Básico 2", syllabus: "pyint", learn: LEARN.pyint },
-  { group: "G25", route: MAT, name: "Matemática aplicada 1", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "27/01/2027", end: "17/02/2027", requirement: "Ninguno", syllabus: "mat1", learn: LEARN.mat1 },
-  { group: "G26", route: MAT, name: "Introducción a la Estadística", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "09/02/2027", end: "18/03/2027", requirement: "Ninguno", syllabus: "est", learn: LEARN.est },
-  { group: "G27", route: "SQL", name: "SQL Intermedio 1 · Subconsultas, CTE y funciones ventana", days: "Mar y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "09/02/2027", end: "18/03/2027", requirement: "SQL Básico 2", syllabus: "sqlint", learn: LEARN.sqlint },
-  { group: "G28", route: "Excel", name: "Excel Intermedio · Tablas dinámicas y análisis", days: "Mié y vie", time: "9:00 – 10:00 am", classes: 8, dur: "1 h", start: "10/02/2027", end: "12/03/2027", requirement: "Excel Básico", syllabus: "xl2", learn: LEARN.xl2 },
-  { group: "G29", route: "Python", name: "Web scraping con Python y BeautifulSoup · 6 clases", days: "Mié y vie", time: "5:30 – 7:00 pm", classes: 6, dur: "1 h 30 min", start: "17/02/2027", end: "12/03/2027", requirement: "Python Intermedio", syllabus: "scrap", learn: LEARN.scrap },
-  { group: "G30", route: "Python", name: "Python para datos · NumPy, Pandas y gráficas", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "18/02/2027", end: "18/03/2027", requirement: "Python Intermedio", syllabus: "pydatos", learn: LEARN.pydatos },
-  { group: "G31", route: MAT, name: "Matemática aplicada 2", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "19/02/2027", end: "19/03/2027", requirement: "Matemática aplicada 1", syllabus: "mat2", learn: LEARN.mat2 },
-  { group: "G32", route: "Python", name: "Machine Learning con scikit-learn · 6 clases", days: "Sáb y dom", time: "7:00 – 8:30 pm", classes: 6, dur: "1 h 30 min", start: "20/02/2027", end: "07/03/2027", requirement: "Python Intermedio (recomendado: Python para datos)", syllabus: "ml", learn: LEARN.ml },
-  { group: "G33", route: "Looker Studio", name: "Looker Studio (Data Studio) Express · Tu primer reporte", days: "Mié y vie", time: "7:15 – 8:45 pm", classes: 4, dur: "1 h 30 min", start: "10/03/2027", end: "19/03/2027", requirement: "Ninguno", syllabus: "looker", learn: LEARN.looker },
+
+  // Diciembre 2026
+  { group: "G06", route: "SQL", name: "SQL Básico 2 · JOINs y agrupaciones", days: "Lun y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "17/12/2026", end: "28/01/2027", requirement: "SQL Básico 1", syllabus: "sql2", learn: LEARN.sql2 },
+  { group: "G07", route: "Python", name: "Python Básico 2 · Funciones, listas y diccionarios", days: "Lun y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "17/12/2026", end: "28/01/2027", requirement: "Python Básico 1", syllabus: "py2", learn: LEARN.py2 },
+  { group: "G08", route: MAT, name: "Matemática aplicada 1", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "18/01/2027", requirement: "Ninguno", syllabus: "mat1", learn: LEARN.mat1 },
+  { group: "G09", route: "SQL", name: "SQL Básico 1 · Consultas con PostgreSQL", days: "Mié y vie", time: "8:00 – 9:00 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "29/01/2027", requirement: "Ninguno", syllabus: "sql1", learn: LEARN.sql1 },
+  { group: "G10", route: "Python", name: "Python Básico 1 · Tu primer programa desde cero", days: "Mié y vie", time: "9:30 – 10:30 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "29/01/2027", requirement: "Ninguno", syllabus: "py1", learn: LEARN.py1 },
+  { group: "G11", route: "Power BI", name: "Power BI Básico · Tu primer dashboard", days: "Sáb y dom", time: "7:00 – 8:30 pm", classes: 10, dur: "1 h 30 min", start: "19/12/2026", end: "31/01/2027", requirement: "Ninguno", syllabus: "pbi1", learn: LEARN.pbi1 },
+
+  // Enero 2027
+  { group: "G12", route: MAT, name: "Matemática aplicada 2", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "04/01/2027", end: "25/01/2027", requirement: "Matemática aplicada 1", syllabus: "mat2", learn: LEARN.mat2 },
+  { group: "G13", route: "Python", name: "Python Básico 2 · Funciones, listas y diccionarios", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "04/01/2027", end: "25/01/2027", requirement: "Python Básico 1", syllabus: "py2", learn: LEARN.py2 },
+  { group: "G14", route: "SQL", name: "SQL Básico 2 · JOINs y agrupaciones", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "04/01/2027", end: "25/01/2027", requirement: "SQL Básico 1", syllabus: "sql2", learn: LEARN.sql2 },
+  { group: "G15", route: MAT, name: "Introducción a la Estadística", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "05/01/2027", end: "04/02/2027", requirement: "Ninguno", syllabus: "est", learn: LEARN.est },
+  { group: "G16", route: "Excel", name: "Excel Intermedio · Tablas dinámicas y análisis", days: "Mié y vie", time: "6:00 – 7:00 pm", classes: 8, dur: "1 h", start: "06/01/2027", end: "29/01/2027", requirement: "Excel Básico", syllabus: "xl2", learn: LEARN.xl2 },
+  { group: "G17", route: "Power BI", name: "Power BI Básico · Tu primer dashboard", days: "Mié y vie", time: "7:30 – 9:00 pm", classes: 10, dur: "1 h 30 min", start: "06/01/2027", end: "05/02/2027", requirement: "Ninguno", syllabus: "pbi1", learn: LEARN.pbi1 },
+  { group: "G18", route: "Python", name: "Python Básico 1 Intensivo · 6 clases", days: "Sáb y dom", time: "5:30 – 7:00 pm", classes: 6, dur: "1 h 30 min", start: "09/01/2027", end: "24/01/2027", requirement: "Ninguno", syllabus: "py1i", learn: LEARN.py1i },
+  { group: "G19", route: "SQL", name: "SQL Básico 1 Intensivo · 6 clases", days: "Sáb y dom", time: "7:30 – 9:00 pm", classes: 6, dur: "1 h 30 min", start: "09/01/2027", end: "24/01/2027", requirement: "Ninguno", syllabus: "sql1i", learn: LEARN.sql1i },
+  { group: "G20", route: "Python", name: "Python Intermedio · POO y buenas prácticas", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "26/01/2027", end: "16/02/2027", requirement: "Python Básico 2", syllabus: "pyint", learn: LEARN.pyint },
+  { group: "G21", route: "SQL", name: "SQL Intermedio 1 · Subconsultas, CTE y funciones ventana", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "26/01/2027", end: "16/02/2027", requirement: "SQL Básico 2", syllabus: "sqlint", learn: LEARN.sqlint },
+  { group: "G22", route: MAT, name: "Matemática aplicada 2 · Continuación", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "27/01/2027", end: "17/02/2027", requirement: "Matemática aplicada 2", syllabus: "mat2", learn: LEARN.mat2 },
+  // Febrero 2027
+  { group: "G23", route: "Power BI", name: "Power BI Intermedio · Modelo de datos y DAX", days: "Sáb y dom", time: "7:00 – 8:30 pm", classes: 10, dur: "1 h 30 min", start: "06/02/2027", end: "07/03/2027", requirement: "Power BI Básico", syllabus: "pbi2", learn: LEARN.pbi2 },
+  { group: "G24", route: "Python", name: "Web Scraping Básico 1 · HTML, requests y BeautifulSoup", days: "Mié y vie", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "10/02/2027", end: "26/02/2027", requirement: "Python Intermedio", syllabus: "scrap", learn: LEARN.scrap },
+  { group: "G25", route: IA, name: "Inteligencia Artificial Básico 1 · Fundamentos y APIs con Python", days: "Mié y vie", time: "8:00 – 9:30 pm", classes: 6, dur: "1 h 30 min", start: "10/02/2027", end: "26/02/2027", requirement: "Python Intermedio", syllabus: "ia1", learn: LEARN.ia1 },
+  { group: "G26", route: MAT, name: "Estadística aplicada 2 · Continuación e inferencia", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "11/02/2027", end: "16/03/2027", requirement: "Introducción a la Estadística", syllabus: "est2", learn: LEARN.est2 },
+  { group: "G27", route: "Python", name: "Python para Análisis de Datos · Pandas y gráficas estadísticas", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "18/02/2027", end: "11/03/2027", requirement: "Python Intermedio", syllabus: "pydatos", learn: LEARN.pydatos },
+  { group: "G28", route: "Excel", name: "Excel Básico · Tablas, fórmulas y gráficos", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 8, dur: "1 h", start: "18/02/2027", end: "08/03/2027", requirement: "Ninguno", syllabus: "xl1", learn: LEARN.xl1 },
+
+  // Marzo 2027
+  { group: "G29", route: "Python", name: "Web Scraping Básico 2 · Paginación, limpieza y automatización", days: "Mié y vie", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "03/03/2027", end: "19/03/2027", requirement: "Web Scraping Básico 1", syllabus: "scrap2", learn: LEARN.scrap2 },
+  { group: "G30", route: IA, name: "Inteligencia Artificial Básico 2 · Prompts, RAG y agentes prácticos", days: "Mié y vie", time: "8:00 – 9:30 pm", classes: 6, dur: "1 h 30 min", start: "03/03/2027", end: "19/03/2027", requirement: "Inteligencia Artificial Básico 1", syllabus: "ia2", learn: LEARN.ia2 },
+  { group: "G31", route: "Python", name: "Machine Learning con scikit-learn · 6 clases", days: "Sáb y dom", time: "7:00 – 8:30 pm", classes: 6, dur: "1 h 30 min", start: "13/03/2027", end: "28/03/2027", requirement: "Python para Análisis de Datos", syllabus: "ml", learn: LEARN.ml },
+  { group: "G32", route: "Power BI", name: "Power BI Básico · Tu primer dashboard", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "15/03/2027", end: "05/04/2027", requirement: "Ninguno", syllabus: "pbi1", learn: LEARN.pbi1 },
+  { group: "G33", route: MAT, name: "Estadística aplicada 2 · Continuación e inferencia", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "18/03/2027", end: "20/04/2027", requirement: "Introducción a la Estadística", syllabus: "est2", learn: LEARN.est2 },
+
+  // Abril 2027
+  { group: "G34", route: "Python", name: "Python para Análisis de Datos · Pandas y gráficas estadísticas", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "05/04/2027", end: "26/04/2027", requirement: "Python Intermedio", syllabus: "pydatos", learn: LEARN.pydatos },
+  { group: "G35", route: "Power BI", name: "Power BI Intermedio · Modelo de datos y DAX", days: "Mié y vie", time: "7:00 – 8:30 pm", classes: 10, dur: "1 h 30 min", start: "07/04/2027", end: "07/05/2027", requirement: "Power BI Básico", syllabus: "pbi2", learn: LEARN.pbi2 },
+  { group: "G36", route: "Python", name: "Web Scraping Básico 1 · HTML, requests y BeautifulSoup", days: "Sáb y dom", time: "5:30 – 7:00 pm", classes: 6, dur: "1 h 30 min", start: "10/04/2027", end: "25/04/2027", requirement: "Python Intermedio", syllabus: "scrap", learn: LEARN.scrap },
+  { group: "G37", route: IA, name: "Inteligencia Artificial Básico 1 · Fundamentos y APIs con Python", days: "Sáb y dom", time: "7:30 – 9:00 pm", classes: 6, dur: "1 h 30 min", start: "10/04/2027", end: "25/04/2027", requirement: "Python Intermedio", syllabus: "ia1", learn: LEARN.ia1 },
 ];
 
-/** Temas oficiales que entran con la suscripción (desde el 2 de noviembre) — cada uno en su propio horario */
+/** Temas oficiales que entran con la suscripción — cada uno en su propio horario */
 const SUBSCRIPTION_TOPICS = [
   { icon: "📊", name: "Excel básico e intermedio", color: "#2ed3c0" },
   { icon: "📈", name: "Power BI básico e intermedio", color: "#f2b134" },
   { icon: "🗄️", name: "SQL con PostgreSQL", color: "#3ddc97" },
   { icon: "🐍", name: "Lenguaje de Programación: Python", color: "#4da3ff" },
   { icon: "📉", name: "Python para datos: NumPy, Pandas y gráficas", color: "#5ec8ff" },
-  { icon: "🕸️", name: "Web scraping con BeautifulSoup", color: "#9b8cff" },
-  { icon: "🤖", name: "Machine Learning con scikit-learn", color: "#ff6bb5" },
-  { icon: "📑", name: "Looker Studio", color: "#d8c040" },
+  { icon: "🕸️", name: "Web scraping con BeautifulSoup (Niveles 1 y 2)", color: "#9b8cff" },
+  { icon: "🤖", name: "Inteligencia Artificial con Python (APIs, RAG y Agentes)", color: "#ff6bb5" },
+  { icon: "🧠", name: "Machine Learning con scikit-learn", color: "#ff6bb5" },
   { icon: "➗", name: "Matemática aplicada 1 y 2", color: "#ff8a65" },
-  { icon: "📐", name: "Introducción a la Estadística", color: "#ff8a65" },
+  { icon: "📐", name: "Estadística descriptiva e inferencial", color: "#ff8a65" },
 ];
 
 /** Qué incluye la suscripción */
@@ -293,7 +334,7 @@ const FAQ_ITEMS = [
     a: "Yapea al +51 900 604 267 o paga por PayPal en paypal.me/yoshioriveraa. Luego envía la captura de tu pago por WhatsApp y rellena el formulario de inscripción que está en esta página.",
   },
   {
-    q: "¿Qué pasa después del 20 de marzo?",
+    q: "¿Qué pasa después del 7 de mayo?",
     a: "Tu acceso a los cursos y comunidad vence en esa fecha. Si quieres seguir, te avisaremos de las condiciones para renovar.",
   },
   {
