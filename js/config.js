@@ -58,6 +58,7 @@ const ROUTE_COLORS = {
   "Power BI": "#f2b134",
   "Looker Studio": "#c9b037",
   "Inteligencia Artificial": "#ff6bb5",
+  Proyectos: "#a78bfa",
 };
 
 /** Ícono grande de cada ruta */
@@ -69,6 +70,7 @@ const ROUTE_ICONS = {
   "Power BI": "📈",
   "Looker Studio": "📑",
   "Inteligencia Artificial": "🤖",
+  Proyectos: "🚀",
 };
 
 /**
@@ -200,6 +202,22 @@ const SYLLABI = {
     "Repaso y funciones", "Sucesiones y series", "Vectores", "Matrices 1", "Matrices 2", "Cálculo 1",
     "Cálculo 2", "Optimización", "Matemática del Machine Learning", "Práctica integradora",
   ],
+  proy_bi: [
+    "Definición de caso de negocio y arquitectura de datos",
+    "Extracción y limpieza masiva con Power Query y SQL",
+    "Modelado estrella y consultas analíticas en SQL Server",
+    "Cálculo de KPIs ejecutivos con DAX y análisis en Excel",
+    "Diseño de dashboard interactivo de alto impacto en Power BI",
+    "Storytelling con datos, presentación y armado de portafolio",
+  ],
+  proy_py: [
+    "Planteamiento del problema y fuentes de datos reales",
+    "Extracción automatizada con Web Scraping (BeautifulSoup)",
+    "Limpieza, cruce y transformación de datos con Pandas",
+    "Análisis exploratorio (EDA) y pruebas estadísticas aplicadas",
+    "Visualización profesional y reportes con Matplotlib y Seaborn",
+    "Documentación en GitHub, LinkedIn y presentación final",
+  ],
 };
 
 /**
@@ -244,10 +262,13 @@ const LEARN = {
   ia1: "Construye modelos de regresión, clasificación y descenso del gradiente desde cero con Python puro.",
   ia2: "Programa árboles de decisión, clustering y redes neuronales con backpropagation desde cero.",
   looker: "Un reporte online gratuito conectado a Google Sheets, listo para compartir.",
+  proy_bi: "Construye de inicio a fin un proyecto empresarial real integrando Excel, Power Query, SQL Server y Power BI para tu portafolio.",
+  proy_py: "Desarrolla un proyecto real de ciencia de datos: extrae datos con Web Scraping, límpialos con Pandas y preséntalos con gráficos.",
 };
 
 const MAT = "Matemática y Estadística";
 const IA = "Inteligencia Artificial";
+const PROY = "Proyectos";
 
 /** @type {OfficialCourse[]} Todos los grupos de noviembre a mayo (sin cruces ni sáb/dom 3-5 pm) */
 const OFFICIAL_COURSES = [
@@ -288,8 +309,8 @@ const OFFICIAL_COURSES = [
   { group: "G26", route: "SQL", name: "Taller Integrador: SQL Server + Python y Power BI", days: "Mié y vie", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "31/03/2027", end: "16/04/2027", requirement: "SQL Básico 2 y Power BI Básico", syllabus: "sqlserver_bi", learn: LEARN.sqlserver_bi },
 
   // Abril 2027
-  { group: "G27", route: "Python", name: "Python para Análisis de Datos y Gráficos · Pandas, Matplotlib y Seaborn", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "05/04/2027", end: "26/04/2027", requirement: "Python para Limpieza de Datos", syllabus: "pydatos", learn: LEARN.pydatos },
-  { group: "G28", route: "Python", name: "Web Scraping Básico 1 · HTML, requests y BeautifulSoup", days: "Sáb y dom", time: "5:30 – 7:00 pm", classes: 6, dur: "1 h 30 min", start: "10/04/2027", end: "25/04/2027", requirement: "Python Básico 2", syllabus: "scrap", learn: LEARN.scrap },
+  { group: "G27", route: PROY, name: "Proyecto Final de Portafolio 1 · Flujo Empresarial (Excel, SQL y Power BI)", days: "Lun y jue", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "05/04/2027", end: "22/04/2027", requirement: "Excel, SQL Básico y Power BI Básico", syllabus: "proy_bi", learn: LEARN.proy_bi },
+  { group: "G28", route: PROY, name: "Proyecto Final de Portafolio 2 · Ciencia de Datos con Python (Scraping, Pandas y Gráficos)", days: "Sáb y dom", time: "5:30 – 7:00 pm", classes: 6, dur: "1 h 30 min", start: "10/04/2027", end: "25/04/2027", requirement: "Python para Análisis de Datos y Web Scraping", syllabus: "proy_py", learn: LEARN.proy_py },
   { group: "G29", route: IA, name: "Inteligencia Artificial Parte 2 · Algoritmos y Redes Neuronales desde cero", days: "Sáb y dom", time: "7:30 – 9:00 pm", classes: 6, dur: "1 h 30 min", start: "10/04/2027", end: "25/04/2027", requirement: "Inteligencia Artificial Parte 1", syllabus: "ia2", learn: LEARN.ia2 },
   { group: "G30", route: "Power BI", name: "Power BI Intermedio · Modelo de datos y DAX", days: "Mié y vie", time: "7:00 – 8:30 pm", classes: 10, dur: "1 h 30 min", start: "21/04/2027", end: "21/05/2027", requirement: "Power BI Básico", syllabus: "pbi2", learn: LEARN.pbi2 },
 ];
@@ -306,6 +327,7 @@ const SUBSCRIPTION_TOPICS = [
   { icon: "🤖", name: "Inteligencia Artificial (Partes 1 y 2): Modelos de ML y Redes Neuronales desde cero", color: "#ff6bb5" },
   { icon: "➗", name: "Matemática aplicada 1 y 2", color: "#ff8a65" },
   { icon: "📐", name: "Estadística descriptiva e inferencial", color: "#ff8a65" },
+  { icon: "🚀", name: "Proyectos finales de portafolio integrando todas las herramientas", color: "#a78bfa" },
 ];
 
 /** Qué incluye la suscripción */
