@@ -272,16 +272,7 @@ const PROY = "Proyectos";
 
 /** @type {OfficialCourse[]} Todos los grupos de noviembre a mayo (sin cruces ni sáb/dom 3-5 pm) */
 const OFFICIAL_COURSES = [
-  // Noviembre 2026
-  { group: "G01", route: MAT, name: "Matemática aplicada 1", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "02/11/2026", end: "23/11/2026", requirement: "Ninguno", syllabus: "mat1", learn: LEARN.mat1 },
-  { group: "G02", route: "Python", name: "Python Básico 1 · Tu primer programa desde cero", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "02/11/2026", end: "23/11/2026", requirement: "Ninguno", syllabus: "py1", learn: LEARN.py1 },
-  { group: "G03", route: "SQL", name: "SQL Básico 1 · Consultas con SQL Server", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "02/11/2026", end: "23/11/2026", requirement: "Ninguno", syllabus: "sql1", learn: LEARN.sql1 },
-  { group: "G04", route: MAT, name: "Introducción a la Estadística", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "03/11/2026", end: "03/12/2026", requirement: "Ninguno", syllabus: "est", learn: LEARN.est },
-  { group: "G05", route: "Excel", name: "Excel Básico · Tablas, fórmulas y gráficos", days: "Mié y vie", time: "9:00 – 10:00 am", classes: 8, dur: "1 h", start: "04/11/2026", end: "27/11/2026", requirement: "Ninguno", syllabus: "xl1", learn: LEARN.xl1 },
-
   // Diciembre 2026
-  { group: "G06", route: "SQL", name: "SQL Básico 2 · JOINs y agrupaciones", days: "Lun y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "17/12/2026", end: "28/01/2027", requirement: "SQL Básico 1", syllabus: "sql2", learn: LEARN.sql2 },
-  { group: "G07", route: "Python", name: "Python Básico 2 · Funciones, listas y diccionarios", days: "Lun y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "17/12/2026", end: "28/01/2027", requirement: "Python Básico 1", syllabus: "py2", learn: LEARN.py2 },
   { group: "G08", route: MAT, name: "Matemática aplicada 1", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "18/01/2027", requirement: "Ninguno", syllabus: "mat1", learn: LEARN.mat1 },
   { group: "G09", route: "SQL", name: "SQL Básico 1 · Consultas con SQL Server", days: "Mié y vie", time: "8:00 – 9:00 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "29/01/2027", requirement: "Ninguno", syllabus: "sql1", learn: LEARN.sql1 },
   { group: "G10", route: "Python", name: "Python Básico 1 · Tu primer programa desde cero", days: "Mié y vie", time: "9:30 – 10:30 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "29/01/2027", requirement: "Ninguno", syllabus: "py1", learn: LEARN.py1 },
