@@ -279,7 +279,7 @@ const OFFICIAL_COURSES = [
   { group: "G11", route: "Power BI", name: "Power BI Básico · Tu primer dashboard", days: "Sáb y dom", time: "8:30 – 10:00 pm", classes: 10, dur: "1 h 30 min", start: "20/12/2026", end: "31/01/2027", requirement: "Ninguno", syllabus: "pbi1", learn: LEARN.pbi1 },
 
   // Enero 2027
-  { group: "G12", route: MAT, name: "Introducción a la Estadística", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "05/01/2027", end: "04/02/2027", requirement: "Ninguno", syllabus: "est", learn: LEARN.est },
+  { group: "G12", route: MAT, name: "Introducción a la Estadística", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "07/01/2027", end: "04/02/2027", requirement: "Ninguno", syllabus: "est", learn: LEARN.est },
   { group: "G13", route: "Python", name: "Python Básico 1 Intensivo · 6 clases", days: "Sáb y dom", time: "5:30 – 7:00 pm", classes: 6, dur: "1 h 30 min", start: "09/01/2027", end: "24/01/2027", requirement: "Ninguno", syllabus: "py1i", learn: LEARN.py1i },
   { group: "G14", route: "SQL", name: "SQL Básico 1 Intensivo · 6 clases", days: "Sáb y dom", time: "7:30 – 9:00 pm", classes: 6, dur: "1 h 30 min", start: "09/01/2027", end: "24/01/2027", requirement: "Ninguno", syllabus: "sql1i", learn: LEARN.sql1i },
   { group: "G15", route: MAT, name: "Matemática aplicada 2 · Continuación", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "27/01/2027", end: "17/02/2027", requirement: "Matemática aplicada 1", syllabus: "mat2", learn: LEARN.mat2 },
