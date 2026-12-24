@@ -83,12 +83,16 @@ const SYLLABI = {
     "Cadenas de texto", "Diccionarios y errores", "Mini proyecto de cierre",
   ],
   py1i: [
-    "Básico 1 (Parte 1): Entorno, variables, tipos de datos, operadores y condicionales (if / elif / else)",
-    "Básico 1 (Parte 2): Bucles while y for, listas, cadenas de texto y diccionarios básicos",
-    "Básico 2 (Parte 1): Funciones, parámetros, retorno, tuplas, conjuntos y comprensiones de listas",
-    "Básico 2 (Parte 2): Manejo de errores (try/except), archivos TXT, CSV y JSON, y módulos",
-    "Intermedio (Datos): Fechas (datetime), expresiones regulares básicas, lambda y librería requests",
-    "Intermedio (Puente a análisis): Introducción práctica a NumPy y Pandas (DataFrames) + proyecto integrador",
+    "Básico 1: Configuración del entorno (VS Code / Colab), primer programa, variables, tipos de datos y entrada/salida",
+    "Básico 2: Operadores aritméticos, lógicos y relacionales, condicionales (if / elif / else) y lógica aplicada a negocio",
+    "Básico 3: Bucles while y for, range, acumuladores, contadores, break/continue y validación de datos",
+    "Básico 4: Cadenas de texto (slicing y métodos de limpieza), listas, indexación y manipulación de colecciones",
+    "Básico 5: Tuplas, conjuntos (sets), diccionarios y estructuras anidadas para representar registros y tablas",
+    "Intermedio 1: Funciones en profundidad (parámetros por defecto, *args/**kwargs, retorno múltiple), scope y lambda",
+    "Intermedio 2: List/Dict comprehensions, map/filter/zip/enumerate y manejo robusto de errores (try/except/finally)",
+    "Intermedio 3: Lectura y escritura de archivos (TXT, CSV, Excel y JSON), módulos, entornos virtuales y fechas (datetime)",
+    "Intermedio 4: Expresiones regulares (regex) para limpieza de texto, consumo básico de APIs/HTTP con requests y automatización",
+    "Intermedio 5 (Cierre para datos): Bases de NumPy y Pandas (Series y DataFrames) + proyecto integrador de inicio a fin",
   ],
   py2: [
     "Repaso exprés y funciones", "Funciones en profundidad", "Listas avanzadas", "Tuplas y conjuntos",
@@ -131,17 +135,33 @@ const SYLLABI = {
     "Insertar, actualizar y borrar", "Práctica integradora",
   ],
   sql1i: [
-    "Básico 1 (Parte 1): SQL Server (SSMS), tablas, SELECT, filtros WHERE, operadores y ORDER BY",
-    "Básico 1 (Parte 2): Funciones de texto, números y fechas, CASE WHEN, agregaciones e INSERT/UPDATE/DELETE",
-    "Básico 2 (Parte 1): GROUP BY, HAVING, relaciones entre tablas, claves (PK/FK) e INNER JOIN",
-    "Básico 2 (Parte 2): LEFT/RIGHT/FULL JOIN, cruce de varias tablas, UNION, creación de tablas y restricciones",
-    "Intermedio (Análisis): Subconsultas, introducción a CTEs (WITH), vistas (VIEW) y tablas temporales en T-SQL",
-    "Intermedio (Negocio y BI): Cálculo de KPIs, base previa a Window Functions y proyecto integrador en SQL Server",
+    "Básico 1: Bases de datos relacionales, instalación y entorno SQL Server (SSMS), tipos de datos y primeras consultas SELECT",
+    "Básico 2: Filtros con WHERE, operadores lógicos (AND, OR, IN, BETWEEN, LIKE, IS NULL), DISTINCT, ORDER BY y TOP",
+    "Básico 3: Funciones de texto, matemáticas y manejo de fechas en T-SQL (CAST, CONVERT, DATEDIFF, DATEPART, FORMAT)",
+    "Básico 4: Lógica condicional con CASE WHEN, manejo de nulos (ISNULL, COALESCE) y agregaciones (COUNT, SUM, AVG, MIN, MAX)",
+    "Básico 5: Agrupación de datos con GROUP BY, filtros sobre grupos con HAVING y métricas comerciales básicas",
+    "Intermedio 1: Definición y manipulación de datos (DDL y DML): CREATE/ALTER TABLE, claves (PK/FK), restricciones, INSERT, UPDATE y DELETE",
+    "Intermedio 2: Relaciones entre tablas y cruces esenciales: INNER JOIN, LEFT JOIN, RIGHT JOIN y FULL OUTER JOIN",
+    "Intermedio 3: JOINs con múltiples tablas, self-joins, registros sin coincidencia y conjuntos (UNION, UNION ALL, INTERSECT, EXCEPT)",
+    "Intermedio 4: Subconsultas (escalares, IN/EXISTS y en FROM), tablas derivadas, vistas (VIEW) y tablas temporales en SQL Server",
+    "Intermedio 5 (Puente a Avanzado): Introducción práctica a CTEs (WITH), cálculo de KPIs y proyecto integrador en SQL Server",
   ],
   sql2: [
     "Repaso y GROUP BY", "HAVING y agrupaciones múltiples", "Relaciones entre tablas", "INNER JOIN",
     "LEFT y RIGHT JOIN", "Más de dos tablas", "UNION y operaciones de conjuntos",
     "Crear tablas y restricciones", "Vistas y diseño básico", "Proyecto de cierre",
+  ],
+  sqlint: [
+    "Repaso exprés en SQL Server (SSMS), GROUP BY y agregaciones",
+    "HAVING, filtros sobre grupos y agrupaciones múltiples",
+    "Modelado relacional, claves (PK/FK) y relaciones entre tablas",
+    "INNER JOIN y cruce práctico de tablas de negocio",
+    "LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN y detección de datos faltantes",
+    "JOINs con múltiples tablas y operaciones UNION / INTERSECT / EXCEPT",
+    "Subconsultas escalares, IN / EXISTS y en cláusulas SELECT / FROM",
+    "Introducción a CTEs (WITH) y tablas temporales en T-SQL",
+    "Creación de tablas, restricciones, vistas (VIEW) y diseño para reporting",
+    "Proyecto integrador: consultas SQL Server intermedias sobre caso real",
   ],
   sqlavz: [
     "Subconsultas correlacionadas y escalares", "CTEs (WITH) y consultas recursivas",
@@ -253,15 +273,16 @@ const LEARN = {
   mat1: "Álgebra, funciones y porcentajes aplicados a datos y negocios.",
   py1: "Variables, condicionales y bucles. Resuelves ejercicios reales desde la primera clase.",
   sql1: "SELECT, filtros, orden y funciones. Instalas SQL Server y consultas datos reales.",
-  sql1i: "Ruta intensiva (SQL Básico 1, Básico 2 e Intermedio) en 6 domingos de 2 h 30 min (15 h en total) con SQL Server, lista para entrar a SQL Avanzado e integraciones.",
+  sql1i: "Solo SQL Básico e Intermedio con SQL Server en 10 domingos de 2 h 30 min (25 h en total): desde SELECT hasta JOINs, subconsultas, vistas y base de CTEs, listo para SQL Avanzado.",
   est: "Promedios, dispersión, probabilidad básica y cómo leer datos sin que te engañen.",
   est2: "Pruebas de hipótesis, pruebas A/B, regresión múltiple e inferencia estadística aplicada.",
   xl1: "Lo esencial de Excel en 8 clases: fórmulas, funciones, tablas, gráficos y un reporte final.",
   py2: "Funciones, estructuras de datos, archivos y errores. Cierras con un mini proyecto.",
   sql2: "JOINs, GROUP BY, HAVING y diseño básico de tablas con datos de un negocio.",
+  sqlint: "Domina GROUP BY, HAVING, JOINs, UNION, subconsultas, vistas y base de CTEs en SQL Server para entrar directo a SQL Avanzado.",
   xl2: "Funciones avanzadas, tablas dinámicas, Power Query y paneles de control en 8 clases.",
   xlanalistas: "Programa completo de 15 clases: funciones avanzadas, tablas dinámicas, Power Query básico e intermedio y dashboards.",
-  py1i: "Ruta intensiva (Python Básico 1, Básico 2 e Intermedio) en 6 sábados de 2 h 30 min (15 h en total) con base para Limpieza, Scraping, Pandas e IA.",
+  py1i: "Full Python Básico e Intermedio en 10 sábados de 2 h 30 min (25 h en total): lógica, funciones, archivos, regex, APIs y base de NumPy/Pandas para análisis de datos.",
   pbi1: "Conectas datos, los limpias, creas gráficos e indicadores y publicas un dashboard completo.",
   mat2: "Funciones, álgebra lineal básica y optimización para análisis de datos.",
   pylimpieza: "Limpia datos sucios, cruza múltiples archivos Excel/CSV y automatiza reportes listos para analizar.",
@@ -282,7 +303,7 @@ const MAT = "Matemática y Estadística";
 const IA = "Inteligencia Artificial";
 const PROY = "Proyectos";
 
-/** @type {OfficialCourse[]} Todos los grupos de noviembre a mayo (sin cruces ni sáb/dom 3-5 pm) */
+/** @type {OfficialCourse[]} Todos los grupos de diciembre a mayo (sin cruces horarios ni sáb/dom 3-5 pm ni lun/mar/jue 9-10:30 pm) */
 const OFFICIAL_COURSES = [
   // Diciembre 2026
   { group: "G08", route: MAT, name: "Matemática aplicada 1", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "18/12/2026", end: "18/01/2027", requirement: "Ninguno", syllabus: "mat1", learn: LEARN.mat1 },
@@ -292,39 +313,40 @@ const OFFICIAL_COURSES = [
 
   // Enero 2027
   { group: "G12", route: MAT, name: "Introducción a la Estadística", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "07/01/2027", end: "04/02/2027", requirement: "Ninguno", syllabus: "est", learn: LEARN.est },
-  { group: "G13", route: "Python", name: "Python Intensivo (Básico 1, 2 e Intermedio) · 6 clases", days: "Solo sábados", time: "5:30 – 8:00 pm", classes: 6, dur: "2 h 30 min", start: "09/01/2027", end: "13/02/2027", requirement: "Ninguno", syllabus: "py1i", learn: LEARN.py1i },
-  { group: "G14", route: "SQL", name: "SQL Intensivo (Básico 1, 2 e Intermedio) · 6 clases", days: "Solo domingos", time: "5:30 – 8:00 pm", classes: 6, dur: "2 h 30 min", start: "10/01/2027", end: "14/02/2027", requirement: "Ninguno", syllabus: "sql1i", learn: LEARN.sql1i },
+  { group: "G13", route: "Python", name: "Python Intensivo (Básico e Intermedio) · 10 clases", days: "Solo sábados", time: "5:30 – 8:00 pm", classes: 10, dur: "2 h 30 min", start: "09/01/2027", end: "13/03/2027", requirement: "Ninguno", syllabus: "py1i", learn: LEARN.py1i },
+  { group: "G14", route: "SQL", name: "SQL Intensivo (Básico e Intermedio) · 10 clases", days: "Solo domingos", time: "5:30 – 8:00 pm", classes: 10, dur: "2 h 30 min", start: "10/01/2027", end: "14/03/2027", requirement: "Ninguno", syllabus: "sql1i", learn: LEARN.sql1i },
   { group: "G15", route: MAT, name: "Matemática aplicada 2 · Continuación", days: "Lun, mié y vie", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "27/01/2027", end: "17/02/2027", requirement: "Matemática aplicada 1", syllabus: "mat2", learn: LEARN.mat2 },
 
   // Febrero 2027
-  { group: "G16", route: "Python", name: "Python para Limpieza y Preparación de Datos", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "01/02/2027", end: "22/02/2027", requirement: "Python Básico 2 (o Python Intensivo)", syllabus: "pylimpieza", learn: LEARN.pylimpieza },
-  { group: "G17", route: "SQL", name: "SQL Avanzado para Análisis de Datos · CTEs y Window Functions", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "01/02/2027", end: "22/02/2027", requirement: "SQL Básico 2 (o SQL Intensivo)", syllabus: "sqlavz", learn: LEARN.sqlavz },
-  { group: "G18", route: "Power BI", name: "Power BI Intermedio · Modelo de datos y DAX", days: "Sáb y dom", time: "8:30 – 10:00 pm", classes: 10, dur: "1 h 30 min", start: "06/02/2027", end: "07/03/2027", requirement: "Power BI Básico", syllabus: "pbi2", learn: LEARN.pbi2 },
-  { group: "G19", route: "Python", name: "Web Scraping Básico 1 · HTML, requests y BeautifulSoup", days: "Mié y vie", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "10/02/2027", end: "26/02/2027", requirement: "Python Básico 2 (o Python Intensivo)", syllabus: "scrap", learn: LEARN.scrap },
-  { group: "G20", route: MAT, name: "Estadística aplicada 2 · Continuación e inferencia", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "11/02/2027", end: "16/03/2027", requirement: "Introducción a la Estadística", syllabus: "est2", learn: LEARN.est2 },
-  { group: "G21", route: "Python", name: "Python para Análisis de Datos y Gráficos · Pandas, Matplotlib y Seaborn", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "23/02/2027", end: "18/03/2027", requirement: "Python para Limpieza de Datos", syllabus: "pydatos", learn: LEARN.pydatos },
-  { group: "G22", route: "Excel", name: "Excel para Analistas · Funciones, Tablas Dinámicas y Power Query", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 15, dur: "1 h", start: "23/02/2027", end: "01/04/2027", requirement: "Ninguno", syllabus: "xlanalistas", learn: LEARN.xlanalistas },
+  { group: "G16", route: "Python", name: "Python para Limpieza y Preparación de Datos", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "01/02/2027", end: "22/02/2027", requirement: "Python Básico 2 (o en curso Python Intensivo)", syllabus: "pylimpieza", learn: LEARN.pylimpieza },
+  { group: "G17", route: "SQL", name: "SQL Server Nivel Intermedio · JOINs, Subconsultas, Vistas y CTEs", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 10, dur: "1 h", start: "01/02/2027", end: "22/02/2027", requirement: "SQL Básico 1 (o en curso SQL Intensivo)", syllabus: "sqlint", learn: LEARN.sqlint },
+  { group: "G18", route: "SQL", name: "SQL Server Nivel Intermedio · JOINs, Subconsultas, Vistas y CTEs", days: "Mié y vie", time: "8:00 – 9:00 pm", classes: 10, dur: "1 h", start: "03/02/2027", end: "12/03/2027", requirement: "SQL Básico 1 (continuación de G09)", syllabus: "sqlint", learn: LEARN.sqlint },
+  { group: "G19", route: "Power BI", name: "Power BI Intermedio · Modelo de datos y DAX", days: "Sáb y dom", time: "8:30 – 10:00 pm", classes: 10, dur: "1 h 30 min", start: "06/02/2027", end: "07/03/2027", requirement: "Power BI Básico (continuación de G11)", syllabus: "pbi2", learn: LEARN.pbi2 },
+  { group: "G20", route: "Python", name: "Web Scraping Básico 1 · HTML, requests y BeautifulSoup", days: "Mié y vie", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "10/02/2027", end: "26/02/2027", requirement: "Python Básico 2 (o en curso Python Intensivo)", syllabus: "scrap", learn: LEARN.scrap },
+  { group: "G21", route: MAT, name: "Estadística aplicada 2 · Continuación e inferencia", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "11/02/2027", end: "16/03/2027", requirement: "Introducción a la Estadística", syllabus: "est2", learn: LEARN.est2 },
+  { group: "G22", route: "Python", name: "Python para Análisis de Datos y Gráficos · Pandas, Matplotlib y Seaborn", days: "Lun, mar y jue", time: "6:00 – 7:00 pm", classes: 10, dur: "1 h", start: "23/02/2027", end: "18/03/2027", requirement: "Python para Limpieza de Datos", syllabus: "pydatos", learn: LEARN.pydatos },
+  { group: "G23", route: "Excel", name: "Excel para Analistas · Funciones, Tablas Dinámicas y Power Query", days: "Lun, mar y jue", time: "7:30 – 8:30 pm", classes: 15, dur: "1 h", start: "23/02/2027", end: "01/04/2027", requirement: "Ninguno", syllabus: "xlanalistas", learn: LEARN.xlanalistas },
 
   // Marzo 2027
-  { group: "G23", route: "Python", name: "Web Scraping Básico 2 · Paginación, limpieza y automatización", days: "Mié y vie", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "10/03/2027", end: "26/03/2027", requirement: "Web Scraping Básico 1", syllabus: "scrap2", learn: LEARN.scrap2 },
-  { group: "G24", route: IA, name: "Inteligencia Artificial Parte 1 · Modelos de Machine Learning desde cero", days: "Mié y vie", time: "8:00 – 9:30 pm", classes: 6, dur: "1 h 30 min", start: "10/03/2027", end: "26/03/2027", requirement: "Python Básico 2 (o Intensivo), Matemática aplicada 1 y Estadística", syllabus: "ia1", learn: LEARN.ia1 },
-  { group: "G25", route: MAT, name: "Estadística aplicada 2 · Continuación e inferencia", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "18/03/2027", end: "20/04/2027", requirement: "Introducción a la Estadística", syllabus: "est2", learn: LEARN.est2 },
-  { group: "G26", route: "SQL", name: "Taller Integrador: SQL Server + Python y Power BI", days: "Mié y vie", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "31/03/2027", end: "16/04/2027", requirement: "SQL Básico 2 (o Intensivo) y Power BI Básico", syllabus: "sqlserver_bi", learn: LEARN.sqlserver_bi },
+  { group: "G24", route: "Python", name: "Web Scraping Básico 2 · Paginación, limpieza y automatización", days: "Mié y vie", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "10/03/2027", end: "26/03/2027", requirement: "Web Scraping Básico 1", syllabus: "scrap2", learn: LEARN.scrap2 },
+  { group: "G25", route: IA, name: "Inteligencia Artificial Parte 1 · Modelos de Machine Learning desde cero", days: "Mié y vie", time: "8:00 – 9:30 pm", classes: 6, dur: "1 h 30 min", start: "17/03/2027", end: "07/04/2027", requirement: "Python Intensivo (o Básico 2), Matemática aplicada 1 y Estadística", syllabus: "ia1", learn: LEARN.ia1 },
+  { group: "G26", route: "SQL", name: "SQL Avanzado para Análisis de Datos · CTEs y Window Functions", days: "Mar y jue", time: "4:30 – 5:30 pm", classes: 10, dur: "1 h", start: "18/03/2027", end: "22/04/2027", requirement: "SQL Server Nivel Intermedio o SQL Intensivo", syllabus: "sqlavz", learn: LEARN.sqlavz },
+  { group: "G27", route: "SQL", name: "Taller Integrador: SQL Server + Python y Power BI", days: "Mié y vie", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "31/03/2027", end: "16/04/2027", requirement: "SQL Server Nivel Intermedio (o Intensivo) y Power BI Básico", syllabus: "sqlserver_bi", learn: LEARN.sqlserver_bi },
 
   // Abril 2027
-  { group: "G27", route: PROY, name: "Proyecto Final de Portafolio 1 · Flujo Empresarial (Excel, SQL y Power BI)", days: "Lun y jue", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "05/04/2027", end: "22/04/2027", requirement: "Excel, SQL Básico y Power BI Básico", syllabus: "proy_bi", learn: LEARN.proy_bi },
-  { group: "G28", route: PROY, name: "Proyecto Final de Portafolio 2 · Ciencia de Datos con Python (Scraping, Pandas y Gráficos)", days: "Sáb y dom", time: "5:30 – 7:00 pm", classes: 6, dur: "1 h 30 min", start: "10/04/2027", end: "25/04/2027", requirement: "Python para Análisis de Datos y Web Scraping", syllabus: "proy_py", learn: LEARN.proy_py },
-  { group: "G29", route: IA, name: "Inteligencia Artificial Parte 2 · Algoritmos y Redes Neuronales desde cero", days: "Sáb y dom", time: "7:30 – 9:00 pm", classes: 6, dur: "1 h 30 min", start: "10/04/2027", end: "25/04/2027", requirement: "Inteligencia Artificial Parte 1", syllabus: "ia2", learn: LEARN.ia2 },
-  { group: "G30", route: "Git y GitHub", name: "Git y GitHub desde cero · Sube tus repositorios y portafolio", days: "Mié y vie", time: "7:00 – 8:30 pm", classes: 6, dur: "1 h 30 min", start: "21/04/2027", end: "07/05/2027", requirement: "Ninguno", syllabus: "git", learn: LEARN.git },
+  { group: "G28", route: PROY, name: "Proyecto Final de Portafolio 1 · Flujo Empresarial (Excel, SQL y Power BI)", days: "Lun y jue", time: "6:00 – 7:30 pm", classes: 6, dur: "1 h 30 min", start: "05/04/2027", end: "22/04/2027", requirement: "Excel, SQL Básico y Power BI Básico", syllabus: "proy_bi", learn: LEARN.proy_bi },
+  { group: "G29", route: PROY, name: "Proyecto Final de Portafolio 2 · Ciencia de Datos con Python (Scraping, Pandas y Gráficos)", days: "Sáb y dom", time: "5:30 – 7:00 pm", classes: 6, dur: "1 h 30 min", start: "10/04/2027", end: "25/04/2027", requirement: "Python para Análisis de Datos y Web Scraping", syllabus: "proy_py", learn: LEARN.proy_py },
+  { group: "G30", route: IA, name: "Inteligencia Artificial Parte 2 · Algoritmos y Redes Neuronales desde cero", days: "Sáb y dom", time: "7:30 – 9:00 pm", classes: 6, dur: "1 h 30 min", start: "10/04/2027", end: "25/04/2027", requirement: "Inteligencia Artificial Parte 1", syllabus: "ia2", learn: LEARN.ia2 },
+  { group: "G31", route: "Git y GitHub", name: "Git y GitHub desde cero · Sube tus repositorios y portafolio", days: "Mié y vie", time: "7:00 – 8:30 pm", classes: 6, dur: "1 h 30 min", start: "21/04/2027", end: "07/05/2027", requirement: "Ninguno", syllabus: "git", learn: LEARN.git },
 ];
 
 /** Temas oficiales que entran con la suscripción — cada uno en su propio horario */
 const SUBSCRIPTION_TOPICS = [
   { icon: "📊", name: "Excel para Analistas (incluye Power Query básico e intermedio)", color: "#2ed3c0" },
   { icon: "📈", name: "Power BI básico e intermedio", color: "#f2b134" },
-  { icon: "🗄️", name: "SQL desde cero hasta SQL Avanzado para Análisis de Datos", color: "#3ddc97" },
+  { icon: "🗄️", name: "SQL desde cero (Básico, Intermedio e Intensivo) hasta SQL Avanzado", color: "#3ddc97" },
   { icon: "🔌", name: "Integración empresarial: SQL Server + Python y Power BI", color: "#3ddc97" },
-  { icon: "🐍", name: "Python desde cero y Limpieza de Datos", color: "#4da3ff" },
+  { icon: "🐍", name: "Python desde cero (Básico, Intermedio e Intensivo) y Limpieza de Datos", color: "#4da3ff" },
   { icon: "📉", name: "Python para Análisis de Datos y Gráficos (Pandas, Matplotlib, Seaborn)", color: "#5ec8ff" },
   { icon: "🕸️", name: "Web scraping con BeautifulSoup (Niveles 1 y 2)", color: "#9b8cff" },
   { icon: "🤖", name: "Inteligencia Artificial (Partes 1 y 2): Modelos de ML y Redes Neuronales desde cero", color: "#ff6bb5" },
